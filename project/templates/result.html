@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ submission['project_title'] }} | AI Final Year Project Mentor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container py-4 py-lg-5">
+    <section class="hero-shell position-relative p-4 p-lg-5 mb-4 fade-in">
+      <div class="row align-items-center g-3 position-relative" style="z-index: 1;">
+        <div class="col-lg-8">
+          <span class="content-pill mb-3">Generated Report</span>
+          <h1 class="display-6 fw-bold mb-2">{{ submission['project_title'] }}</h1>
+          <p class="lead mb-2">Domain: {{ submission['project_domain'] }}</p>
+          <p class="mb-0">{{ submission['project_description'] }}</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <form action="{{ url_for('download_pdf', submission_id=submission['id']) }}" method="post" class="sticky-export d-inline-block">
+            <button type="submit" class="btn btn-light btn-lg px-4">Download PDF</button>
+          </form>
+          <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-lg px-4 ms-lg-2 mt-2 mt-lg-0">New Project</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="accordion fade-in" id="resultAccordion">
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#analysis">Project Analysis Module</button></h2>
+        <div id="analysis" class="accordion-collapse collapse show" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% set analysis = generated['project_analysis'] %}
+            <div class="row g-3">
+              <div class="col-md-6"><strong>Objectives</strong><ul>{% for item in analysis['project_objectives'] %}<li>{{ item }}</li>{% endfor %}</ul></div>
+              <div class="col-md-6"><strong>Scope</strong><ul>{% for item in analysis['project_scope'] %}<li>{{ item }}</li>{% endfor %}</ul></div>
+              <div class="col-md-6"><strong>Modules</strong><ul>{% for item in analysis['project_modules'] %}<li>{{ item }}</li>{% endfor %}</ul></div>
+              <div class="col-md-6"><strong>Expected Outcomes</strong><ul>{% for item in analysis['expected_outcomes'] %}<li>{{ item }}</li>{% endfor %}</ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srs">IEEE SRS Generator</button></h2>
+        <div id="srs" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% for heading, value in generated['ieee_srs'].items() %}
+              <h3 class="h5 mt-3">{{ heading }}</h3>
+              {% if value is sequence and value is not string %}
+                <ul>{% for item in value %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% else %}
+                <p>{{ value }}</p>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uml">UML Generator</button></h2>
+        <div id="uml" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% for diagram_name, diagram_data in generated['uml'].items() %}
+              <div class="mb-4">
+                <h3 class="h5">{{ diagram_name }}</h3>
+                <p>{{ diagram_data['description'] }}</p>
+                <div class="plantuml-block"><pre class="mb-0">{{ diagram_data['plantuml'] }}</pre></div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tech">Technology Recommendation</button></h2>
+        <div id="tech" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% for label, items in generated['technology_recommendation'].items() %}
+              <h3 class="h5">{{ label }}</h3>
+              <ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#timeline">Timeline Generator</button></h2>
+        <div id="timeline" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            <div class="table-responsive">
+              <table class="table table-striped align-middle">
+                <thead><tr><th>Week</th><th>Phase</th><th>Task</th></tr></thead>
+                <tbody>
+                  {% for item in generated['timeline'] %}
+                    <tr><td>{{ item['Week'] }}</td><td>{{ item['Phase'] }}</td><td>{{ item['Task'] }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#documentation">Documentation Module</button></h2>
+        <div id="documentation" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% for label, value in generated['documentation'].items() %}
+              <h3 class="h5">{{ label }}</h3>
+              {% if value is sequence and value is not string %}
+                <ul>{% for item in value %}<li>{{ item }}</li>{% endfor %}</ul>
+              {% else %}
+                <p>{{ value }}</p>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item result-card mb-3 overflow-hidden">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#viva">Viva Preparation Module</button></h2>
+        <div id="viva" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+          <div class="accordion-body">
+            {% for item in generated['viva_preparation'] %}
+              <div class="mb-3">
+                <p class="mb-1"><strong>Q.</strong> {{ item['question'] }}</p>
+                <p class="mb-0"><strong>A.</strong> {{ item['answer'] }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

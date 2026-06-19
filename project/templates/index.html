@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Final Year Project Mentor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container py-4 py-lg-5">
+    <section class="hero-shell position-relative p-4 p-lg-5 mb-4 fade-in">
+      <div class="row align-items-center g-4 position-relative" style="z-index: 1;">
+        <div class="col-lg-7">
+          <span class="content-pill mb-3">AI-powered academic project assistant</span>
+          <h1 class="display-5 fw-bold mb-3">AI Final Year Project Mentor</h1>
+          <p class="lead mb-4">Generate project analysis, IEEE SRS content, UML code, timelines, viva support, and a polished PDF from a simple project title.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">Flask</span>
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">SQLite</span>
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">Gemini API</span>
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">ReportLab PDF</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="glass-card p-4 text-dark">
+            <h2 class="h5 section-title mb-3">Quick Inputs</h2>
+            <p class="muted-label mb-0">Enter the project idea, and the app will generate all major documentation sections automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} fade-in">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="glass-card p-4 p-lg-5 fade-in">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <h2 class="section-title h3 mb-3">Project Input Module</h2>
+          <p class="muted-label mb-4">Provide the project title, domain, and a short description. The backend will analyze the idea and generate a complete academic project package.</p>
+
+          <form action="{{ url_for('generate') }}" method="post" class="row g-3">
+            <div class="col-12">
+              <label for="project_title" class="form-label fw-semibold">Project Title</label>
+              <input type="text" class="form-control" id="project_title" name="project_title" placeholder="AI-Based Student Attendance System" required>
+            </div>
+            <div class="col-md-6">
+              <label for="project_domain" class="form-label fw-semibold">Project Domain</label>
+              <input type="text" class="form-control" id="project_domain" name="project_domain" placeholder="Artificial Intelligence / Education" required>
+            </div>
+            <div class="col-md-6">
+              <label for="project_description" class="form-label fw-semibold">Project Description</label>
+              <input type="text" class="form-control" id="project_description" name="project_description" placeholder="Brief summary of the problem, solution, and users" required>
+            </div>
+            <div class="col-12 mt-2">
+              <button type="submit" class="btn btn-primary btn-lg px-4">Generate Complete Project Report</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-4">
+          <div class="result-card bg-white p-4 h-100">
+            <h3 class="h5 section-title">What You Get</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="py-2 border-bottom">Project objectives, scope, modules, and outcomes</li>
+              <li class="py-2 border-bottom">IEEE SRS sections and system features</li>
+              <li class="py-2 border-bottom">UML descriptions with PlantUML code</li>
+              <li class="py-2 border-bottom">12-week project timeline</li>
+              <li class="py-2 border-bottom">Abstract, synopsis, report, and PPT outline</li>
+              <li class="py-2">20 viva questions and answers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
